@@ -13,10 +13,8 @@ A new Flutter project.
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'Your Company' => 'email@example.com' }
   s.source           = { :path => '.' }
-  s.source_files = 'Classes/**/*'
+  s.source_files = 'appinio_social_share/Sources/appinio_social_share/**/*'
   s.dependency 'Flutter'
-  s.dependency 'FBSDKCoreKit'
-  s.dependency 'FBSDKShareKit'
   s.static_framework = true
 
   s.platform = :ios, '9.0'

@@ -1,6 +1,5 @@
+import Flutter
 import Photos
-import FBSDKCoreKit
-import FBSDKShareKit
 import Social
 import MobileCoreServices
 
@@ -289,36 +288,6 @@ public class ShareUtil{
         }
     }
     
-    
-    
-    func shareToFacebookPost(args : [String: Any?],result: @escaping FlutterResult, delegate: SharingDelegate) {
-        let message = args[self.argMessage] as? String
-        let imagePaths = args[self.argImagePaths] as? [String]
-        
-        let content = SharePhotoContent()
-        var photos : [SharePhoto] = []
-        for image in imagePaths! {
-            let photo = SharePhoto(image: UIImage.init(contentsOfFile: image)!, isUserGenerated: true)
-            photos.append(photo)
-        }
-        content.photos = photos
-        content.hashtag = Hashtag(message!)
-        let dialog = ShareDialog(
-            viewController: UIApplication.shared.windows.first!.rootViewController,
-            content: content,
-            delegate: delegate
-        )
-        do {
-            try dialog.validate()
-        } catch {
-           result(ERROR)
-        }
-        dialog.show()
-        result(self.SUCCESS)
-        
-    }
-    
-    
     func shareToTelegram(args : [String: Any?],result: @escaping FlutterResult) {
         let message = args[self.argMessage] as? String
         
@@ -547,7 +516,7 @@ public class ShareUtil{
     }
     
     
-    public func shareImageToWhatsApp(args : [String: Any?],result: @escaping FlutterResult, delegate: SharingDelegate) {
+    public func shareImageToWhatsApp(args : [String: Any?],result: @escaping FlutterResult) {
       let imagePath = args[self.argImagePath] as? String
 
       guard let url = URL(string: imagePath!) else {

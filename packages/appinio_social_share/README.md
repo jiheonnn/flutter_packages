@@ -220,17 +220,8 @@ Add these lines to your Info.plist file
 
 ***The facebook app id and facebook client token you can get by complete the steps mentioned on Android config***
 
-Add these lines to the AppDelegate.swift file
-
-```
-import FBSDKCoreKit
-
-// Put these lines in the application function
-FBSDKCoreKit.ApplicationDelegate.shared.application(
-        application,
-        didFinishLaunchingWithOptions: launchOptions
-)
-```
+Facebook post sharing is not implemented on iOS in this fork. The iOS
+configuration above is only needed for Facebook Stories.
 
 <br />
 
@@ -470,7 +461,7 @@ class _MyAppState extends State<MyApp> {
 | shareToInstagramFeed      |✔️|   ✔️    | List<String> imagePaths                                                                                                                                                       | Share image to Instagram feed.
 | shareToInstagramReel      |✔️|   ✔️    | List<String> videoPaths                                                                                                                                                       | Share video to Instagram Reel.
 | shareToInstagramStory      |✔️|   ✔️    | String facebookAppId, String stickerImage,{String? backgroundImage,String? backgroundVideo,  String? backgroundTopColor,String? backgroundBottomColor,String? attributionURL} | Share background image, movable sticker, background colors to Instagram Story.
-| shareToFacebook      |✔️|   ✔️    | String message, List<String> filePaths                                                                                                                                        | Share text hashtag and image to Facebook.
+| shareToFacebook      |✔️|   ❌    | String message, List<String> filePaths                                                                                                                                        | Share text hashtag and image to Facebook. iOS returns `NOT_IMPLEMENTED`.
 | shareToFacebookStory      |✔️|   ✔️    | String stickerImage,String appId,{String? backgroundImage, String? backgroundVideo, String? backgroundTopColor, String? backgroundBottomColor, String? attributionURL}        | Share background image, movable sticker, background colors to Facebook Story.
 | shareToMessenger      |✔️|   ✔️    | String message                                                                                                                                                                | Share text message to Messenger.
 | shareToTiktokStatus      |❌ |   ✔️    | List<String> filePaths                                                                                                                                                        | ShaShare image to Tiktok Story.

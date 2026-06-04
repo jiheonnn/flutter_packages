@@ -25,4 +25,4 @@ flutter:
         package: com.appinio.socialshare.appinio_social_share
         pluginClass: AppinioSocialSharePlugin
       ios:
-        pluginClass: AppinioSocialSharePlugin
+        pluginClass: SwiftAppinioSocialSharePlugin
